@@ -6,7 +6,7 @@ const BUY_URL = ""; // paste your Stripe Payment Link here
 const FREE_LIMIT = 5000; // characters per scrub on the free plan
 const LABEL = {
   EMAIL: "Email", URL: "Web address", PHONE: "Phone", IP: "IP address", CARD: "Card number", IBAN: "IBAN",
-  SSN: "SSN", PAN: "PAN", AADHAAR: "Aadhaar", NAME: "Name", ORG: "Organisation", PLACE: "Place", CLIENT: "Client name",
+  SSN: "SSN", PAN: "PAN", AADHAAR: "Aadhaar", GSTIN: "GSTIN", UPI: "UPI id", DOB: "Date of birth", IFSC: "IFSC", ID: "ID number", POSTCODE: "Postcode", ADDRESS: "Address", NAME: "Name", ORG: "Organisation", PLACE: "Place", CLIENT: "Client name",
 };
 
 const $ = (id) => document.getElementById(id);
@@ -19,6 +19,10 @@ const saved = () => store.get("ds-clients").split("\n").filter(Boolean);
 let pro = false;
 let found = { spans: [], items: [] };
 const off = new Set(); // item ids the user chose to keep
+const retype = new Map(); // item id -> type the user picked instead of the detected one
+const EDITABLE = ["NAME", "ORG", "PLACE", "CLIENT"]; // types the user can switch between
+const typeOf = (x) => retype.get(x.id) || x.type;
+const shown = () => found.spans.map((s) => ({ ...s, type: typeOf(s) }));
 const extra = new Set(); // names added by hand this session
 const seen = new Set(); // item ids already shown, so places can start unticked once
 let ner = { text: null, spans: [] }; // model results, valid only for the text they were computed from
@@ -77,7 +81,7 @@ function render(text) {
     const m = document.createElement("mark");
     m.textContent = text.slice(sp.s, sp.e);
     m.dataset.id = sp.id;
-    m.title = LABEL[sp.type];
+    m.title = LABEL[typeOf(sp)];
     m.className = off.has(sp.id) ? "off" : "";
     pv.append(m);
     at = sp.e;
@@ -93,9 +97,19 @@ function render(text) {
     cb.type = "checkbox";
     cb.checked = !off.has(it.id);
     cb.onchange = () => toggle(it.id);
-    const small = document.createElement("small");
-    small.textContent = LABEL[it.type] + (it.count > 1 ? ` ×${it.count}` : "");
-    li.append(cb, ` ${it.value} `, small);
+    li.append(cb, ` ${it.value} `);
+    if (EDITABLE.includes(it.type)) {
+      const sel = document.createElement("select");
+      sel.title = "Change what this is";
+      for (const t of EDITABLE) sel.add(new Option(LABEL[t], t, false, t === typeOf(it)));
+      sel.onchange = () => setType(it, sel.value);
+      li.append(sel);
+    } else {
+      const lab = document.createElement("small");
+      lab.textContent = LABEL[it.type];
+      li.append(lab);
+    }
+    if (it.count > 1) { const c = document.createElement("small"); c.textContent = ` ×${it.count}`; li.append(c); }
     ul.append(li);
   }
 
@@ -104,6 +118,17 @@ function render(text) {
   $("limit").textContent = tooLong
     ? `Free plan scrubs up to ${FREE_LIMIT.toLocaleString()} characters; this text has ${text.length.toLocaleString()}. Unlock Pro for unlimited length.`
     : "";
+}
+
+// Switch an item between Name / Organisation / Place / Client. Single words that are part of it ("Acme" in "Acme Corp") follow.
+function setType(it, type) {
+  const words = new Set(it.value.toLowerCase().split(/\s+/));
+  for (const o of found.items) {
+    if (o === it || (EDITABLE.includes(o.type) && !o.value.includes(" ") && words.has(o.value.toLowerCase()) && words.size > 1)) retype.set(o.id, type);
+  }
+  retype.set(it.id, type);
+  if (type !== "PLACE") off.delete(it.id); // a place starts unticked; anything else the user just set is meant to be scrubbed
+  render($("input").value);
 }
 
 function toggle(id) {
@@ -132,7 +157,7 @@ $("add").onkeydown = (e) => { if (e.key === "Enter") $("addBtn").click(); }; // 
 
 // ---- scrub (only what the user confirmed) / restore ----
 $("scrubBtn").onclick = () => {
-  const r = apply($("input").value, found.spans, off);
+  const r = apply($("input").value, shown(), off);
   $("out").value = r.text;
   $("key").value = formatKey(r.key);
   $("restoreKey").value = $("key").value;

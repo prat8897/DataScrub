@@ -82,3 +82,10 @@ assert.equal(await verifyLicense(good.slice(0, -3) + "AAA", pub), null);
 assert.equal(await verifyLicense(`DS1.${b64u(JSON.stringify({ e: "x@y.com" }))}.${sig}`, pub), null);
 assert.equal(await verifyLicense("garbage"), null);
 console.log("\nall tests passed");
+
+// detection quality on labelled samples (tools/eval.mjs)
+import { score } from "./eval.mjs";
+const q = score();
+assert.equal(q.hit, q.total, "eval recall:\n" + q.bad.join("\n"));
+assert.equal(q.over, 0, "eval over-scrubbed:\n" + q.bad.join("\n"));
+console.log(`eval: recall ${q.hit}/${q.total}, over-scrubbed ${q.over}`);

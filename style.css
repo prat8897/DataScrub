@@ -49,3 +49,6 @@ mark.off { background: none; outline: 1px dashed var(--mut); }
 button:disabled { opacity: .5; cursor: not-allowed; }
 .card .chips { padding: 0; }
 .check { display: inline-flex; align-items: center; gap: 6px; margin: 0; font-weight: 600; cursor: pointer; }
+
+.chip select { font: inherit; font-size: .8rem; color: var(--mut); border: 0; background: transparent; padding: 0 2px; cursor: pointer; text-decoration: underline dotted; }
+.chip select:hover { color: var(--acc); }
