@@ -135,12 +135,13 @@ $("scrubBtn").onclick = () => {
   const r = apply($("input").value, found.spans, off);
   $("out").value = r.text;
   $("key").value = formatKey(r.key);
+  $("restoreKey").value = $("key").value;
   $("note").textContent = `${r.count} replaced. Copy the result below.`;
   $("result").scrollIntoView({ behavior: "smooth", block: "start" });
 };
 
 $("restoreBtn").onclick = () => {
-  const r = restore($("reply").value, parseKey($("key").value));
+  const r = restore($("reply").value, parseKey($("restoreKey").value));
   $("restored").value = r.text;
   $("note2").textContent = `${r.count} placeholder${r.count === 1 ? "" : "s"} restored.`;
 };

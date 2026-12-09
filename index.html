@@ -48,15 +48,17 @@
       <textarea id="out" rows="8" readonly></textarea>
       <div class="row"><button data-copy="out">Copy scrubbed text</button></div>
       <label for="key">Key <small>which placeholder is who. Keep it private; it is never sent anywhere</small></label>
-      <textarea id="key" rows="5" placeholder="[NAME_1] = Jane Doe"></textarea>
+      <textarea id="key" rows="5" placeholder="[NAME_1] = Jane Doe" readonly></textarea>
       <div class="row"><button data-copy="key">Copy key</button><button id="dlKey">Download key</button></div>
     </div>
 
     <div class="card">
       <h2>3 · Restore</h2>
-      <p class="note" style="margin:0">Paste the AI's reply. It uses the key above; paste a saved key there to restore later.</p>
+      <p class="note" style="margin:0">Paste the AI's reply and the key. The key from step 2 is filled in automatically; paste a saved key to restore later.</p>
       <label for="reply">AI reply with placeholders</label>
       <textarea id="reply" rows="7"></textarea>
+      <label for="restoreKey">Key <small>one placeholder per line, like [NAME_1] = Jane Doe</small></label>
+      <textarea id="restoreKey" rows="4" placeholder="[NAME_1] = Jane Doe"></textarea>
       <div class="row"><button class="primary" id="restoreBtn">Restore real details</button><span class="note" id="note2"></span></div>
       <label for="restored">Restored text</label>
       <textarea id="restored" rows="7" readonly></textarea>
