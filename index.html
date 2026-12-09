@@ -17,34 +17,43 @@
 <main class="wrap">
   <section style="margin-top:0">
     <h1>Scrub client data before you paste it into AI.</h1>
-    <p class="lead">datascrub swaps names, emails, phone numbers and ID numbers in your text for placeholders, <strong>inside your browser</strong>. Nothing is uploaded. Paste the scrubbed text into ChatGPT, Claude or any other tool, then bring the answer back here to put the real details back using your key.</p>
+    <p class="lead">Paste your text and datascrub finds the personal details for you: names, emails, phone numbers, ID numbers. You confirm what it found, then it swaps each one for a placeholder, <strong>inside your browser</strong>. Nothing is uploaded. Use the scrubbed text with ChatGPT, Claude or any tool, then bring the reply back to put the real details back.</p>
     <ul class="ticks">
-      <li>Runs 100% in your browser. No server, no account</li>
-      <li>A key shows which placeholder is which client</li>
-      <li>Restores real names in the AI's reply</li>
+      <li>Detects personal details automatically</li>
+      <li>You review before anything is scrubbed</li>
+      <li>A key restores the real names afterwards</li>
+      <li>Runs 100% in your browser</li>
     </ul>
 
     <div class="card" id="app">
-      <h2>1 · Scrub</h2>
-      <label for="input">Your text</label>
-      <textarea id="input" rows="9" placeholder="Paste a contract, case note, email or transcript…"></textarea>
-      <label for="clients">Client names <small>(optional) one client per line; add other spellings after commas</small></label>
-      <textarea id="clients" rows="3" placeholder="Jane Doe, Jane, Ms Doe&#10;Acme Pvt Ltd, Acme"></textarea>
-      <div class="row">
-        <button class="primary" id="scrubBtn">Scrub</button>
-        <label><input type="checkbox" id="guess" checked> Also guess other names (capitalised words)</label>
-        <span class="note" id="note"></span>
+      <h2>1 · Paste your text</h2>
+      <textarea id="input" rows="9" placeholder="Paste a contract, case note, email or transcript. Personal details are found automatically."></textarea>
+      <div class="row"><label class="check"><input type="checkbox" id="smart" checked> Smart detection</label><span class="note" id="smartNote"></span></div>
+      <p class="note" style="margin:4px 0 0">Finds names, organisations and places with an AI model that runs on your device. The first time, it downloads about 110 MB, then your browser keeps it.</p>
+      <div id="review" hidden>
+        <label>Review <small id="found"></small></label>
+        <div id="preview" class="preview"></div>
+        <ul id="items" class="chips"></ul>
+        <div class="row">
+          <input type="text" id="add" placeholder="Missed a name? Type it exactly as written" style="flex:1;min-width:220px" autocomplete="off">
+          <button id="addBtn">Add</button><span class="note" id="addNote"></span>
+        </div>
+        <div class="row"><button class="primary" id="scrubBtn" disabled>Scrub</button><span class="warn" id="limit"></span><span class="note" id="note"></span></div>
       </div>
+    </div>
+
+    <div class="card" id="result">
+      <h2>2 · Copy the scrubbed text and key</h2>
       <label for="out">Scrubbed text <small>safe to paste into AI</small></label>
-      <textarea id="out" rows="9" readonly></textarea>
+      <textarea id="out" rows="8" readonly></textarea>
       <div class="row"><button data-copy="out">Copy scrubbed text</button></div>
       <label for="key">Key <small>which placeholder is who. Keep it private; it is never sent anywhere</small></label>
-      <textarea id="key" rows="5" placeholder="[CLIENT_1] = Jane Doe"></textarea>
+      <textarea id="key" rows="5" placeholder="[NAME_1] = Jane Doe"></textarea>
       <div class="row"><button data-copy="key">Copy key</button><button id="dlKey">Download key</button></div>
     </div>
 
     <div class="card">
-      <h2>2 · Restore</h2>
+      <h2>3 · Restore</h2>
       <p class="note" style="margin:0">Paste the AI's reply. It uses the key above; paste a saved key there to restore later.</p>
       <label for="reply">AI reply with placeholders</label>
       <textarea id="reply" rows="7"></textarea>
@@ -58,8 +67,8 @@
   <section id="how">
     <h2 class="s">How it works</h2>
     <ol class="steps">
-      <li><b>Scrub.</b> Paste your text. datascrub finds emails, phone numbers, IDs and the client names you list, and replaces each with a placeholder like [CLIENT_1].</li>
-      <li><b>Use any AI.</b> Paste the scrubbed text into the tool of your choice. It sees the content, not the identities.</li>
+      <li><b>Paste and review.</b> datascrub highlights every name, email, phone number and ID it finds. Click anything that is wrong to keep it, or add a name it missed.</li>
+      <li><b>Scrub and use any AI.</b> Only the items you confirmed are replaced with placeholders like [NAME_1]. Paste the result into the tool of your choice.</li>
       <li><b>Restore.</b> Paste the reply back. datascrub uses your key to put the real names and details back.</li>
     </ol>
     <p>Made for lawyers, therapists, accountants, HR teams and anyone who handles other people's confidential details and wants the speed of AI without sending them out.</p>
@@ -81,23 +90,23 @@
         <div class="price">$39 <small>one-time</small></div>
         <ul>
           <li>Unlimited length: whole contracts and transcripts</li>
-          <li>Your client list is remembered in this browser</li>
+          <li>Names you add by hand are remembered in this browser</li>
           <li>Updates included</li>
         </ul>
         <div class="row free-only"><a class="btn primary" data-buy target="_blank" rel="noopener">Buy Pro</a></div>
         <label for="lic">Already have a license key?</label>
         <input type="text" id="lic" placeholder="DS1.…" autocomplete="off">
-        <div class="row"><button id="licBtn">Activate</button><span class="note" id="licNote"></span></div>
+        <div class="row"><button id="licBtn">Activate</button><button id="forget" hidden>Forget saved names</button><span class="note" id="licNote"></span></div>
       </div>
     </div>
   </section>
 
   <section id="faq">
     <h2 class="s">FAQ</h2>
-    <details><summary>Is my text uploaded anywhere?</summary><p>No. Everything runs in your browser. There is no server, no analytics and no third-party script on this page. Open your browser's developer tools, watch the Network tab while you scrub, and you will see nothing leave.</p></details>
-    <details><summary>What does it detect?</summary><p>Email addresses, phone numbers, web addresses, IP addresses, card numbers (checksum-verified), IBANs, US Social Security numbers, Indian PAN and Aadhaar numbers, every client name you list, and a best guess at other names (two or more capitalised words, or a title like Dr. Patel).</p></details>
-    <details><summary>What can it miss?</summary><p>Single first names, unusual spellings, and details that identify someone indirectly, such as a rare job title, a small town or an exact date. List important names under client names and skim the scrubbed text before you share it. datascrub reduces risk. It does not guarantee anonymity and it is not legal advice.</p></details>
-    <details><summary>Where is the key kept?</summary><p>Only in this page, in your tab. Close the tab and it is gone, so copy or download it if you need it later. With Pro, your client list (not the key) is also saved in this browser's local storage.</p></details>
+    <details><summary>Is my text uploaded anywhere?</summary><p>No. Your text is processed in your browser and never sent anywhere. This site is plain static files with no server, no analytics and no third-party scripts. The only outside download is the name-detection model, a public file fetched from Hugging Face the first time you use smart detection (about 110 MB, then cached by your browser). Watch the Network tab while you scrub: you will see the model download, and nothing that carries your text.</p></details>
+    <details><summary>What does it detect?</summary><p>Email addresses, phone numbers, web addresses, IP addresses, card numbers (checksum-verified), IBANs, US Social Security numbers, Indian PAN and Aadhaar numbers, and names, organisations and places. Smart detection uses an AI model that runs on your device; basic detection falls back to a capitalisation heuristic if the model can't load. Places start unticked because they are often harmless. Once it finds a full name it also looks for the first and last name on their own. You always see the list before anything is changed.</p></details>
+    <details><summary>What can it miss?</summary><p>Names in languages other than English (the model is trained on English), unusual spellings, and details that identify someone indirectly, such as a rare job title, a small town or an exact date. Use "Missed a name?" to add anything it did not highlight, and skim the scrubbed text before you share it. datascrub reduces risk. It does not guarantee anonymity and it is not legal advice.</p></details>
+    <details><summary>Where is the key kept?</summary><p>Only in this page, in your tab. Close the tab and it is gone, so copy or download it if you need it later. With Pro, names you add by hand (not the key) are also saved in this browser's local storage, and you can clear them any time.</p></details>
     <details><summary>How do I get Pro?</summary><p>Buy it above and you will receive a license key by email. Paste it into the box and press Activate. The key is checked in your browser; there is no account to create.</p></details>
   </section>
 </main>

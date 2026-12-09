@@ -20,7 +20,6 @@ button, .btn { font: inherit; font-weight: 600; border: 1px solid var(--line); b
 button.primary, .btn.primary { background: var(--acc); border-color: var(--acc); color: #fff; }
 .btn:not([href]) { opacity: .6; cursor: default; }
 .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
-.row label { margin: 0; font-weight: 400; }
 .note { color: var(--mut); font-size: .9rem; }
 .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
@@ -38,3 +37,15 @@ summary { cursor: pointer; font-weight: 600; }
 details p { margin: 8px 0 0; color: #2c3340; }
 .pro .free-only { display: none; }
 footer { color: var(--mut); font-size: .85rem; padding: 10px 0 50px; }
+[hidden] { display: none !important; }
+.preview { white-space: pre-wrap; word-break: break-word; max-height: 260px; overflow: auto; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: #fcfcfd; font: 14px/1.7 ui-monospace, SFMono-Regular, Menlo, monospace; }
+mark { background: #d7e3ff; color: inherit; border-radius: 3px; padding: 1px 2px; cursor: pointer; }
+mark.off { background: none; outline: 1px dashed var(--mut); }
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 12px 0 0; }
+.chip { display: inline-flex; gap: 6px; align-items: center; font-weight: 400; margin: 0; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: #fff; cursor: pointer; font-size: .88rem; }
+.chip small { color: var(--mut); }
+.chip:has(input:not(:checked)) { opacity: .55; }
+.warn { color: #b42318; font-size: .9rem; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+.card .chips { padding: 0; }
+.check { display: inline-flex; align-items: center; gap: 6px; margin: 0; font-weight: 600; cursor: pointer; }
