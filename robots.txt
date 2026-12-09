@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://getdatascrub.app/sitemap.xml
