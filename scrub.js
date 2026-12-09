@@ -176,6 +176,24 @@ export function detect(text, terms = [], entities = []) {
     }
   }
 
+  // The model decides what something IS. Where a rule-based guess overlaps a model entity, keep the rule's
+  // boundaries (they often catch more words) but take the model's category, and drop leading words the model left out.
+  const ents = cands.filter((c) => c.pri === 50);
+  if (ents.length) {
+    for (const c of cands) {
+      if (c.pri < 90 || !["NAME", "ORG", "PLACE"].includes(c.type)) continue;
+      let best = null, bestLen = 0;
+      for (const en of ents) {
+        const o = Math.min(c.e, en.e) - Math.max(c.s, en.s);
+        if (o > bestLen) { best = en; bestLen = o; }
+      }
+      if (!best) continue;
+      c.type = best.type;
+      c.pri = 51;
+      for (let m; c.s < best.s && (m = /^\S+\s+/.exec(text.slice(c.s, c.e))) && c.s + m[0].length <= best.s; ) c.s += m[0].length;
+    }
+  }
+
   // "Jane Doe" found once: also catch "Jane" and "Doe" on their own elsewhere.
   const words = new Set();
   for (const c of resolve([...cands])) {

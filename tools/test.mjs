@@ -89,3 +89,15 @@ const q = score();
 assert.equal(q.hit, q.total, "eval recall:\n" + q.bad.join("\n"));
 assert.equal(q.over, 0, "eval over-scrubbed:\n" + q.bad.join("\n"));
 console.log(`eval: recall ${q.hit}/${q.total}, over-scrubbed ${q.over}`);
+
+// the model's category wins over the rules' guess, boundaries come from the rules
+{
+  const t = "Open Visual Studio Code, then email Zenith Mark about Priyanka.";
+  const at = (w) => ({ s: t.indexOf(w), e: t.indexOf(w) + w.length });
+  const d = detect(t, [], [{ ...at("Visual Studio"), type: "ORG" }, { ...at("Zenith Mark"), type: "ORG" }]);
+  const get = (v) => d.items.find((i) => i.value === v);
+  assert.equal(get("Visual Studio Code")?.type, "ORG", "model category beats rule category");
+  assert.equal(get("Zenith Mark")?.type, "ORG");
+  assert(!d.items.some((i) => i.value.startsWith("Open")), "leading verb the model skipped is not scrubbed");
+  console.log("model-category checks ok");
+}
