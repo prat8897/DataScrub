@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>datascrub: scrub client data before you paste it into AI</title>
+<meta name="description" content="Replace names, emails, phone numbers and ID numbers with placeholders in your browser. Nothing is uploaded. Use the key to restore the real details afterwards.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap bar">
+  <b>datascrub</b>
+  <nav><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+</header>
+
+<main class="wrap">
+  <section style="margin-top:0">
+    <h1>Scrub client data before you paste it into AI.</h1>
+    <p class="lead">datascrub swaps names, emails, phone numbers and ID numbers in your text for placeholders, <strong>inside your browser</strong>. Nothing is uploaded. Paste the scrubbed text into ChatGPT, Claude or any other tool, then bring the answer back here to put the real details back using your key.</p>
+    <ul class="ticks">
+      <li>Runs 100% in your browser. No server, no account</li>
+      <li>A key shows which placeholder is which client</li>
+      <li>Restores real names in the AI's reply</li>
+    </ul>
+
+    <div class="card" id="app">
+      <h2>1 · Scrub</h2>
+      <label for="input">Your text</label>
+      <textarea id="input" rows="9" placeholder="Paste a contract, case note, email or transcript…"></textarea>
+      <label for="clients">Client names <small>(optional) one client per line; add other spellings after commas</small></label>
+      <textarea id="clients" rows="3" placeholder="Jane Doe, Jane, Ms Doe&#10;Acme Pvt Ltd, Acme"></textarea>
+      <div class="row">
+        <button class="primary" id="scrubBtn">Scrub</button>
+        <label><input type="checkbox" id="guess" checked> Also guess other names (capitalised words)</label>
+        <span class="note" id="note"></span>
+      </div>
+      <label for="out">Scrubbed text <small>safe to paste into AI</small></label>
+      <textarea id="out" rows="9" readonly></textarea>
+      <div class="row"><button data-copy="out">Copy scrubbed text</button></div>
+      <label for="key">Key <small>which placeholder is who. Keep it private; it is never sent anywhere</small></label>
+      <textarea id="key" rows="5" placeholder="[CLIENT_1] = Jane Doe"></textarea>
+      <div class="row"><button data-copy="key">Copy key</button><button id="dlKey">Download key</button></div>
+    </div>
+
+    <div class="card">
+      <h2>2 · Restore</h2>
+      <p class="note" style="margin:0">Paste the AI's reply. It uses the key above; paste a saved key there to restore later.</p>
+      <label for="reply">AI reply with placeholders</label>
+      <textarea id="reply" rows="7"></textarea>
+      <div class="row"><button class="primary" id="restoreBtn">Restore real details</button><span class="note" id="note2"></span></div>
+      <label for="restored">Restored text</label>
+      <textarea id="restored" rows="7" readonly></textarea>
+      <div class="row"><button data-copy="restored">Copy restored text</button></div>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2 class="s">How it works</h2>
+    <ol class="steps">
+      <li><b>Scrub.</b> Paste your text. datascrub finds emails, phone numbers, IDs and the client names you list, and replaces each with a placeholder like [CLIENT_1].</li>
+      <li><b>Use any AI.</b> Paste the scrubbed text into the tool of your choice. It sees the content, not the identities.</li>
+      <li><b>Restore.</b> Paste the reply back. datascrub uses your key to put the real names and details back.</li>
+    </ol>
+    <p>Made for lawyers, therapists, accountants, HR teams and anyone who handles other people's confidential details and wants the speed of AI without sending them out.</p>
+  </section>
+
+  <section id="pricing">
+    <h2 class="s">Pricing</h2>
+    <div class="grid">
+      <div class="card">
+        <h2>Free</h2>
+        <div class="price">$0</div>
+        <ul>
+          <li>Up to 5,000 characters per scrub</li>
+          <li>All detection types, key and restore</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Pro</h2>
+        <div class="price">$39 <small>one-time</small></div>
+        <ul>
+          <li>Unlimited length: whole contracts and transcripts</li>
+          <li>Your client list is remembered in this browser</li>
+          <li>Updates included</li>
+        </ul>
+        <div class="row free-only"><a class="btn primary" data-buy target="_blank" rel="noopener">Buy Pro</a></div>
+        <label for="lic">Already have a license key?</label>
+        <input type="text" id="lic" placeholder="DS1.…" autocomplete="off">
+        <div class="row"><button id="licBtn">Activate</button><span class="note" id="licNote"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2 class="s">FAQ</h2>
+    <details><summary>Is my text uploaded anywhere?</summary><p>No. Everything runs in your browser. There is no server, no analytics and no third-party script on this page. Open your browser's developer tools, watch the Network tab while you scrub, and you will see nothing leave.</p></details>
+    <details><summary>What does it detect?</summary><p>Email addresses, phone numbers, web addresses, IP addresses, card numbers (checksum-verified), IBANs, US Social Security numbers, Indian PAN and Aadhaar numbers, every client name you list, and a best guess at other names (two or more capitalised words, or a title like Dr. Patel).</p></details>
+    <details><summary>What can it miss?</summary><p>Single first names, unusual spellings, and details that identify someone indirectly, such as a rare job title, a small town or an exact date. List important names under client names and skim the scrubbed text before you share it. datascrub reduces risk. It does not guarantee anonymity and it is not legal advice.</p></details>
+    <details><summary>Where is the key kept?</summary><p>Only in this page, in your tab. Close the tab and it is gone, so copy or download it if you need it later. With Pro, your client list (not the key) is also saved in this browser's local storage.</p></details>
+    <details><summary>How do I get Pro?</summary><p>Buy it above and you will receive a license key by email. Paste it into the box and press Activate. The key is checked in your browser; there is no account to create.</p></details>
+  </section>
+</main>
+
+<footer class="wrap">datascrub · runs entirely in your browser</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
