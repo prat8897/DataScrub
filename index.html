@@ -13,6 +13,8 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
+<!-- Cloudflare Web Analytics: counts page visits only, no cookies. It never sees pasted text. -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "daea636b35cd4aee83623b3b96ebbdaf"}'></script>
 </head>
 <body>
 <header class="wrap bar">
@@ -111,7 +113,7 @@
 
   <section id="faq">
     <h2 class="s">FAQ</h2>
-    <details><summary>Is my text uploaded anywhere?</summary><p>No. Your text is processed in your browser and never sent anywhere. This site is plain static files with no server, no analytics and no third-party scripts. The only outside download is the name-detection model, a public file fetched from Hugging Face the first time you use smart detection (about 110 MB, then cached by your browser). Watch the Network tab while you scrub: you will see the model download, and nothing that carries your text.</p></details>
+    <details><summary>Is my text uploaded anywhere?</summary><p>No. Your text is processed in your browser and never sent anywhere. This site is plain static files with no server. It uses Cloudflare Web Analytics, a cookie-free script that counts page visits (which page, country, referrer) and never sees what you paste. The other outside download is the name-detection model, a public file fetched from Hugging Face the first time you use smart detection (about 110 MB, then cached by your browser). Watch the Network tab while you scrub: you will see those requests, and nothing that carries your text.</p></details>
     <details><summary>What does it detect?</summary><p>Email addresses, phone numbers, web addresses, IP addresses, card numbers (checksum-verified), IBANs, US Social Security numbers, Indian PAN and Aadhaar numbers, and names, organisations and places. Smart detection uses an AI model that runs on your device; basic detection falls back to a capitalisation heuristic if the model can't load. Places start unticked because they are often harmless. Once it finds a full name it also looks for the first and last name on their own. You always see the list before anything is changed.</p></details>
     <details><summary>What can it miss?</summary><p>Names in languages other than English (the model is trained on English), unusual spellings, and details that identify someone indirectly, such as a rare job title, a small town or an exact date. Use "Missed a name?" to add anything it did not highlight, and skim the scrubbed text before you share it. datascrub reduces risk. It does not guarantee anonymity and it is not legal advice.</p></details>
     <details><summary>Where is the key kept?</summary><p>Only in this page, in your tab. Close the tab and it is gone, so copy or download it if you need it later. With Pro, names you add by hand (not the key) are also saved in this browser's local storage, and you can clear them any time.</p></details>

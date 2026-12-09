@@ -21,4 +21,4 @@ Price and free limit live in `index.html` (pricing section) and `FREE_LIMIT` in 
     node tools/test.mjs
 
 ## Smart detection (in-browser model)
-`ner.js` loads `Xenova/bert-base-NER` with transformers.js the first time a user pastes text (about 110 MB, cached by the browser after that). The runtime is self-hosted in `vendor/` so no third-party script runs on the page; only the model weights come from Hugging Face. To change the model, edit `MODEL` in `ner.js`. If loading fails, basic detection (patterns plus a capitalisation heuristic) keeps working.
+`ner.js` loads `Xenova/bert-base-NER` with transformers.js the first time a user pastes text (about 110 MB, cached by the browser after that). The runtime is self-hosted in `vendor/` so the only third-party script on the page is Cloudflare Web Analytics (cookie-free visit counts, in `index.html`; remove it to run with no analytics); only the model weights come from Hugging Face. To change the model, edit `MODEL` in `ner.js`. If loading fails, basic detection (patterns plus a capitalisation heuristic) keeps working.
