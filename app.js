@@ -113,7 +113,7 @@ function toggle(id) {
 
 let timer;
 $("input").addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(analyze, 250); });
-$("preview").onclick = (e) => e.target.dataset?.id && toggle(e.target.dataset.id);
+$("preview").onclick = (e) => { if (e.target.dataset?.id) toggle(e.target.dataset.id); };
 
 $("addBtn").onclick = () => {
   const v = $("add").value.trim();
@@ -128,7 +128,7 @@ $("addBtn").onclick = () => {
   analyze();
 };
 $("smart").onchange = () => { ner = { text: null, spans: [] }; analyze(); };
-$("add").onkeydown = (e) => e.key === "Enter" && $("addBtn").click();
+$("add").onkeydown = (e) => { if (e.key === "Enter") $("addBtn").click(); }; // never return false here: that cancels every keystroke
 
 // ---- scrub (only what the user confirmed) / restore ----
 $("scrubBtn").onclick = () => {
